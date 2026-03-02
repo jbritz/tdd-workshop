@@ -1,0 +1,92 @@
+######################################
+# .NET / Visual Studio
+######################################
+
+## Build results
+bin/
+obj/
+out/
+
+## VS Code
+.vscode/
+
+## Rider
+.idea/
+*.sln.iml
+
+## Visual Studio
+.vs/
+*.user
+*.suo
+*.userosscache
+*.sln.docstates
+
+## Visual Studio Code
+.history/
+
+## NuGet
+*.nupkg
+*.snupkg
+*.nuspec
+packages/
+.nuget/
+
+## Test results
+TestResults/
+*.trx
+*.coverage
+*.coveragexml
+
+## dotCover
+*.dotCover
+
+## ReSharper
+_ReSharper*/
+*.[Rr]e[Ss]harper
+*.DotSettings.user
+
+## Logs
+*.log
+
+## OS generated files
+######################################
+
+# Windows
+Thumbs.db
+ehthumbs.db
+Desktop.ini
+
+# macOS
+.DS_Store
+.AppleDouble
+.LSOverride
+
+######################################
+# Environment / Secrets
+######################################
+
+.env
+.env.*
+appsettings.Development.json
+secrets.json
+
+######################################
+# Coverage Reports
+######################################
+
+coverage/
+coverage-report/
+lcov.info
+
+######################################
+# Publish Output
+######################################
+
+publish/
+
+######################################
+# Temporary Files
+######################################
+
+*.tmp
+*.temp

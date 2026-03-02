@@ -1,0 +1,4 @@
+<Solution>
+  <Project Path="../ByteBank.Test/ByteBank.Test.csproj" />
+  <Project Path="ByteBank.csproj" />
+</Solution>
