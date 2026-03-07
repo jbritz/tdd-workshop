@@ -1,3 +1,49 @@
+# 🏦 Session 1 – Building the Core Banking Behavior
+
+This session demonstrates **Test-Driven Development (TDD)** using a simplified banking domain.
+
+The goal is not to build a full banking system, but to simulate **real-world incremental requirements** while practicing strict:
+
+**Red → Green → Refactor**
+
+## 🧭 Rules For This Session
+1. Never write production code without a failing test.
+2. Write the smallest test possible.
+3. Implement the smallest change that makes the test pass.
+4. Refactor only when tests are green.
+
+---
+
+## 🧾 New Business Requirement 1 – Opening an Account
+The bank wants to support customer accounts.
+
+Every account must have:
+
+- An ID
+- An owner name
+- An account plan
+
+When a new account is opened, the balance should be **zero**.
+
+## 🧾 Requirement 2 – Depositing Money
+
+Customers must be able to deposit money into their accounts.
+
+- A successful deposit should increase the account balance.
+- Deposits must be positive
+
+
+## 🧾 Requirement 3 – Withdraw  Money
+
+Customers must be able to deposit money into their accounts.
+
+- A successful withdrawal should reduce the balance.
+- If a withdrawal amount exceeds the available balance, the system must reject the request.
+- The bank charges a **withdrawal fee for Basic accounts**.
+  - Basic plan fee: R2.50
+
+---
+
 # 🏦 Session 2 – Introducing Account Plans & Withdrawal Fees
 
 ## Context
@@ -21,7 +67,7 @@ Your job is to:
 
 ---
 
-# 🧾 New Business Requirement
+## 🧾 New Business Requirement
 
 The bank wants to support three account plans:
 
@@ -33,7 +79,7 @@ Each plan has a different withdrawal fee structure.
 
 ---
 
-# 💰 Withdrawal Fee Rules
+## 💰 Withdrawal Fee Rules
 
 ## Basic Plan
 - Flat withdrawal fee of **2.50**
@@ -53,7 +99,7 @@ Examples:
 
 ---
 
-# 📌 Acceptance Criteria
+## 📌 Acceptance Criteria
 
 When a withdrawal is successful:
 
@@ -63,7 +109,3 @@ When a withdrawal is successful:
 - No fee should be applied if the withdrawal itself fails.
 
 ---
-
-# 🧪 Required Tests (Write These First)
-
-You must write tests BEFORE implementing changes.
