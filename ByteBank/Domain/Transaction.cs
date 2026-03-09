@@ -6,12 +6,12 @@
     public sealed record Transaction(
         DateTimeOffset At,
         TransactionType Type,
-        decimal Amount,
+        Money Amount,
         string Description
     );
 
     public enum TransactionType
-    {
+    { 
         Deposit,
         Withdrawal,
         TransferIn,

@@ -16,7 +16,7 @@ namespace ByteBank.Application
         /// <param name="ct">A cancellation token that can be used to cancel the deposit operation.</param>
         /// <returns>A task that represents the asynchronous deposit operation.</returns>
         /// <exception cref="InvalidOperationException">Thrown if the account specified by accountId does not exist.</exception>
-        public async Task Deposit(Guid accountId, decimal amount, CancellationToken ct = default)
+        public async Task Deposit(Guid accountId, Money amount, CancellationToken ct = default)
         {
             var account = await repository.Get(accountId, ct)
                           ?? throw new InvalidOperationException("Account not found.");
@@ -36,7 +36,7 @@ namespace ByteBank.Application
         /// <param name="ct">A cancellation token that can be used to cancel the transfer operation.</param>
         /// <returns>A task that represents the asynchronous transfer operation.</returns>
         /// <exception cref="InvalidOperationException">Thrown if either the source or destination account does not exist.</exception>
-        public async Task Transfer(Guid fromId, Guid toId, decimal amount, CancellationToken ct = default)
+        public async Task Transfer(Guid fromId, Guid toId, Money amount, CancellationToken ct = default)
         {
             var from = await repository.Get(fromId, ct)
                        ?? throw new InvalidOperationException("From account not found.");
@@ -49,11 +49,25 @@ namespace ByteBank.Application
 
             if (from.Plan == AccountPlan.Basic)
             {
-                from.ApplyFee(5.00m, clock.UtcNow, "Basic transfer fee");
+                from.ApplyFee(new Money(5.00m), clock.UtcNow, "Basic transfer fee");
             }
 
             await repository.Save(from, ct);
             await repository.Save(to, ct);
+        }
+
+        public async Task Withdraw(Guid accountId, Money amount, CancellationToken ct = default)
+        {
+            var account = await repository.Get(accountId, ct)
+                          ?? throw new InvalidOperationException("Account not found.");
+
+            if (account.Plan == AccountPlan.Basic)
+            {
+                account.ApplyFee(new Money(2.50m), clock.UtcNow, "Basic withdrawal fee");
+            }
+
+            account.Withdraw(amount, clock.UtcNow);
+            await repository.Save(account, ct);
         }
     }
 }
